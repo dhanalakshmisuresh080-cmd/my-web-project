@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>View Feedback</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    background:linear-gradient(135deg,#74ebd5,#ACB6E5);
+    min-height:100vh;
+    padding:30px;
+}
+
+.container{
+    max-width:900px;
+    margin:auto;
+    background:white;
+    padding:30px;
+    border-radius:15px;
+    box-shadow:0 0 15px rgba(0,0,0,0.2);
+}
+
+h1{
+    text-align:center;
+    color:#007bff;
+    margin-bottom:20px;
+}
+
+.search-box{
+    width:100%;
+    padding:12px;
+    margin-bottom:20px;
+    border:1px solid #ccc;
+    border-radius:8px;
+}
+
+.feedback-card{
+    border:1px solid #ddd;
+    padding:15px;
+    border-radius:10px;
+    margin-bottom:15px;
+    background:#f9f9f9;
+}
+
+.feedback-card h3{
+    color:#333;
+    margin-bottom:8px;
+}
+
+.feedback-card p{
+    margin:5px 0;
+}
+
+button{
+    padding:10px 15px;
+    border:none;
+    border-radius:6px;
+    cursor:pointer;
+    margin-right:10px;
+    color:white;
+}
+
+.edit-btn{
+    background:#28a745;
+}
+
+.edit-btn:hover{
+    background:#218838;
+}
+
+.delete-btn{
+    background:#dc3545;
+}
+
+.delete-btn:hover{
+    background:#c82333;
+}
+
+.back-btn{
+    width:100%;
+    padding:12px;
+    background:#007bff;
+    color:white;
+    margin-top:20px;
+    border:none;
+    border-radius:8px;
+}
+
+.back-btn:hover{
+    background:#0056b3;
+}
+
+</style>
+
+</head>
+<body>
+
+<div class="container">
+
+<h1>📋 View Feedback</h1>
+
+<input
+type="text"
+id="searchInput"
+class="search-box"
+placeholder="Search by Name..."
+onkeyup="searchFeedback()">
+
+<div class="feedback-card">
+    <h3>Rahul Sharma</h3>
+    <p><strong>Category:</strong> Course</p>
+    <p><strong>Rating:</strong> ⭐⭐⭐⭐⭐</p>
+    <p><strong>Comment:</strong> Excellent course and easy to understand.</p>
+
+    <button class="edit-btn" onclick="editFeedback()">
+        Edit
+    </button>
+
+    <button class="delete-btn" onclick="deleteFeedback()">
+        Delete
+    </button>
+</div>
+
+<div class="feedback-card">
+    <h3>Priya</h3>
+    <p><strong>Category:</strong> Website</p>
+    <p><strong>Rating:</strong> ⭐⭐⭐⭐</p>
+    <p><strong>Comment:</strong> User-friendly interface.</p>
+
+    <button class="edit-btn" onclick="editFeedback()">
+        Edit
+    </button>
+
+    <button class="delete-btn" onclick="deleteFeedback()">
+        Delete
+    </button>
+</div>
+
+<button
+class="back-btn"
+onclick="location.href='dashboard.html'">
+Back to Dashboard
+</button>
+
+</div>
+
+<script>
+
+function searchFeedback()
+{
+    let input =
+    document.getElementById("searchInput")
+    .value.toLowerCase();
+
+    let cards =
+    document.getElementsByClassName("feedback-card");
+
+    for(let i=0;i<cards.length;i++)
+    {
+        let name =
+        cards[i].getElementsByTagName("h3")[0]
+        .innerText.toLowerCase();
+
+        if(name.includes(input))
+        {
+            cards[i].style.display="block";
+        }
+        else
+        {
+            cards[i].style.display="none";
+        }
+    }
+}
+
+function editFeedback()
+{
+    alert("Edit Feature Demo");
+}
+
+function deleteFeedback()
+{
+    alert("Delete Feature Demo");
+}
+
+</script>
+
+</body>
+</html>

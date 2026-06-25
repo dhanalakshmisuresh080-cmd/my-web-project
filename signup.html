@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Online Feedback System - Sign Up</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#74ebd5,#ACB6E5);
+}
+
+.container{
+    width:400px;
+    background:white;
+    padding:30px;
+    border-radius:15px;
+    box-shadow:0 0 15px rgba(0,0,0,0.2);
+    text-align:center;
+}
+
+h1{
+    color:#007bff;
+    margin-bottom:10px;
+}
+
+h2{
+    color:#333;
+    margin-bottom:20px;
+}
+
+input{
+    width:100%;
+    padding:12px;
+    margin:10px 0;
+    border:1px solid #ccc;
+    border-radius:8px;
+}
+
+button{
+    width:100%;
+    padding:12px;
+    background:#007bff;
+    color:white;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+    font-size:16px;
+}
+
+button:hover{
+    background:#0056b3;
+}
+
+p{
+    margin-top:15px;
+}
+
+a{
+    text-decoration:none;
+    color:#007bff;
+    font-weight:bold;
+}
+
+</style>
+</head>
+<body>
+
+<div class="container">
+
+<h1>📝 Online Feedback System</h1>
+
+<h2>Create Account</h2>
+
+<form onsubmit="signup(event)">
+
+<input type="text"
+id="name"
+placeholder="Enter Full Name"
+required>
+
+<input type="email"
+id="email"
+placeholder="Enter Email"
+required>
+
+<input type="password"
+id="password"
+placeholder="Create Password"
+required>
+
+<input type="password"
+id="confirmPassword"
+placeholder="Confirm Password"
+required>
+
+<button type="submit">
+Sign Up
+</button>
+
+</form>
+
+<p>
+Already have an account?
+<a href="index.html">Login</a>
+</p>
+
+</div>
+
+<script>
+
+function signup(event)
+{
+    event.preventDefault();
+
+    let password =
+    document.getElementById("password").value;
+
+    let confirmPassword =
+    document.getElementById("confirmPassword").value;
+
+    if(password !== confirmPassword)
+    {
+        alert("Passwords do not match!");
+        return;
+    }
+
+    alert("Account Created Successfully!");
+
+    window.location.href="index.html";
+}
+
+</script>
+
+</body>
+</html>
